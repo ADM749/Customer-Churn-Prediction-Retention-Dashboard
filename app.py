@@ -109,9 +109,15 @@ CUSTOM_CSS = """
         border-color: rgba(165, 180, 252, 0.16) !important;
     }
     section[data-testid="stSidebar"] div[data-baseweb="select"] > div {
-        background-color: rgba(255, 255, 255, 0.08) !important;
-        border: 1px solid rgba(165, 180, 252, 0.22) !important;
+        background-color: rgba(255, 255, 255, 0.10) !important;
+        border: 1px solid rgba(165, 180, 252, 0.28) !important;
         border-radius: 10px !important;
+    }
+    section[data-testid="stSidebar"] div[data-baseweb="select"] *,
+    section[data-testid="stSidebar"] div[data-baseweb="select"] span,
+    section[data-testid="stSidebar"] div[data-baseweb="select"] div {
+        color: #FFFFFF !important;
+        fill: #CBD5E1 !important;
     }
     section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] {
         background-color: rgba(255, 255, 255, 0.06) !important;
@@ -189,8 +195,14 @@ CUSTOM_CSS = """
         box-shadow: 0 4px 14px rgba(79, 70, 229, 0.45);
         font-weight: 700;
     }
-    section[data-testid="stSidebar"] div[role="radiogroup"] label > div:first-child {
+    section[data-testid="stSidebar"] div[role="radiogroup"] input[type="radio"],
+    section[data-testid="stSidebar"] div[role="radiogroup"] label > div:first-child,
+    section[data-testid="stSidebar"] [data-baseweb="radio"] > div:first-child,
+    section[data-testid="stSidebar"] label[data-baseweb="radio"] > div:first-child {
         display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+        margin: 0 !important;
     }
 
     /* Gradient Hero Banner with decorative geometric orbs */
@@ -437,6 +449,36 @@ CUSTOM_CSS = """
         font-weight: 700;
         color: #1E1B4B;
     }
+
+    /* Bulletproof custom sidebar status pill (immune to Streamlit version/theme diffs) */
+    .sb-status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 13px;
+        border-radius: 10px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        margin: 6px 0 12px 0;
+    }
+    .sb-status.ok {
+        background: rgba(16, 185, 129, 0.20);
+        border: 1px solid rgba(52, 211, 153, 0.48);
+        color: #ECFDF5 !important;
+    }
+    .sb-status.warn {
+        background: rgba(245, 158, 11, 0.20);
+        border: 1px solid rgba(251, 191, 36, 0.48);
+        color: #FEF3C7 !important;
+    }
+    .sb-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+    .sb-status.ok .sb-dot { background: #34D399; box-shadow: 0 0 8px #34D399; }
+    .sb-status.warn .sb-dot { background: #FBBF24; }
 
     /* Sidebar success/warning alert box contrast */
     section[data-testid="stSidebar"] [data-testid="stAlert"] {
@@ -858,9 +900,15 @@ else:
 
 pipeline = default_pipeline
 if model is not None:
-    st.sidebar.success(f"Model active: {os.path.basename(model_source)}")
+    st.sidebar.markdown(
+        f'<div class="sb-status ok"><span class="sb-dot"></span><span>Model active: {os.path.basename(model_source)}</span></div>',
+        unsafe_allow_html=True,
+    )
 else:
-    st.sidebar.warning("No best_model.pkl found. Using heuristic preview if enabled.")
+    st.sidebar.markdown(
+        '<div class="sb-status warn"><span class="sb-dot"></span><span>No model loaded — heuristic preview</span></div>',
+        unsafe_allow_html=True,
+    )
 
 use_heuristic = st.sidebar.checkbox(
     "Allow heuristic preview if no model",
