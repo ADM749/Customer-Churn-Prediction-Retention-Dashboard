@@ -1,0 +1,9 @@
+model,imbalance,recall,precision,f1,roc_auc,accuracy,split
+Logistic Regression,none,0.533,0.668,0.592,0.846,0.806,cv_train
+Logistic Regression,class_weight,0.793,0.519,0.627,0.846,0.75,cv_train
+Logistic Regression,smote,0.783,0.525,0.629,0.844,0.755,cv_train
+Decision Tree,none,0.514,0.635,0.566,0.825,0.792,cv_train
+Decision Tree,class_weight,0.779,0.509,0.615,0.828,0.742,cv_train
+Decision Tree,smote,0.689,0.537,0.601,0.817,0.758,cv_train
+Decision Tree,class_weight,0.759,0.524,0.62,0.832,0.753,test
+Logistic Regression,smote,0.77,0.503,0.609,0.838,0.737,test
