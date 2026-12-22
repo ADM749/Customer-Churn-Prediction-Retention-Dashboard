@@ -17,17 +17,85 @@ st.set_page_config(
 
 CUSTOM_CSS = """
 <style>
-    .stApp {
-        background-color: #F4F7FA;
-        color: #1E293B;
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    html, body, [class*="css"] {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
     }
-    .stApp h1, .stApp h2, .stApp h3, .stApp h4,
+
+    /* Main canvas & top header (eliminates black Streamlit header bar in dark mode) */
+    .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+        background-color: #F4F7FA !important;
+        color: #1E293B !important;
+    }
+    header[data-testid="stHeader"] {
+        background-color: #F4F7FA !important;
+        border-bottom: 1px solid #E2E8F0;
+    }
+    header[data-testid="stHeader"] * {
+        color: #475569 !important;
+    }
+    .block-container {
+        padding-top: 1.8rem !important;
+        padding-bottom: 2.5rem !important;
+        max-width: 1280px;
+    }
+
+    /* Main typography */
+    .stApp h1, .stApp h2, .stApp h3, .stApp h4 {
+        color: #0F2A44 !important;
+        letter-spacing: -0.02em;
+    }
     .stApp [data-testid="stMarkdownContainer"] p,
     .stApp [data-testid="stMarkdownContainer"] li,
     .stApp [data-testid="stMarkdownContainer"] strong,
     .stApp [data-testid="stWidgetLabel"] p,
     .stApp [data-testid="stCaptionContainer"] {
-        color: #0F2A44;
+        color: #334155 !important;
+    }
+
+    /* Force clean light styling on selectboxes / inputs / multiselects even under dark OS theme */
+    .stMain div[data-baseweb="select"] > div,
+    .stMain input[type="number"],
+    .stMain input[type="text"] {
+        background-color: #FFFFFF !important;
+        border: 1px solid #CBD5E1 !important;
+        border-radius: 10px !important;
+        color: #0F2A44 !important;
+        box-shadow: 0 1px 2px rgba(15, 42, 68, 0.04);
+    }
+    .stMain div[data-baseweb="select"] span,
+    .stMain div[data-baseweb="select"] div,
+    .stMain div[data-baseweb="select"] input {
+        color: #0F2A44 !important;
+    }
+    .stMain div[data-baseweb="select"] svg {
+        fill: #475569 !important;
+    }
+    div[data-baseweb="popover"] ul,
+    div[data-baseweb="menu"] {
+        background-color: #FFFFFF !important;
+        border: 1px solid #E2E8F0 !important;
+    }
+    div[data-baseweb="menu"] li {
+        color: #0F2A44 !important;
+    }
+    div[data-baseweb="menu"] li:hover {
+        background-color: #F1F5F9 !important;
+    }
+    .stMain [data-baseweb="tag"] {
+        background-color: #0F2A44 !important;
+        color: #FFFFFF !important;
+        border-radius: 6px !important;
+    }
+    .stMain [data-baseweb="tag"] span {
+        color: #FFFFFF !important;
+    }
+
+    /* Sidebar design */
+    section[data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #0B1F33 0%, #0F2A44 100%) !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.06);
     }
     section[data-testid="stSidebar"] h1,
     section[data-testid="stSidebar"] h2,
@@ -38,77 +106,235 @@ CUSTOM_CSS = """
     section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
     section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
     section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
-        color: #F1F5F9 !important;
+        color: #E2E8F0 !important;
     }
-    section[data-testid="stSidebar"] {
-        background-color: #0F2A44;
+    section[data-testid="stSidebar"] hr {
+        border-color: rgba(255, 255, 255, 0.12) !important;
     }
-    section[data-testid="stSidebar"] * {
-        color: #F1F5F9 !important;
+    /* Sidebar selectbox & uploader soften dark look */
+    section[data-testid="stSidebar"] div[data-baseweb="select"] > div {
+        background-color: rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(255, 255, 255, 0.16) !important;
+        border-radius: 8px !important;
     }
-    section[data-testid="stSidebar"] .stSelectbox label,
-    section[data-testid="stSidebar"] .stRadio label,
-    section[data-testid="stSidebar"] .stFileUploader label {
-        color: #CBD5E1 !important;
+    section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] {
+        background-color: rgba(255, 255, 255, 0.06) !important;
+        border: 1px dashed rgba(255, 255, 255, 0.25) !important;
+        border-radius: 10px !important;
     }
+    section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] button {
+        background-color: rgba(15, 118, 110, 0.85) !important;
+        color: #FFFFFF !important;
+        border: none !important;
+        border-radius: 7px !important;
+    }
+    /* Sidebar nav pills */
+    section[data-testid="stSidebar"] .stRadio > div {
+        gap: 6px !important;
+    }
+    section[data-testid="stSidebar"] .stRadio label {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid transparent;
+        border-radius: 8px;
+        padding: 8px 12px !important;
+        margin: 0 !important;
+        width: 100%;
+        transition: all 0.15s ease;
+    }
+    section[data-testid="stSidebar"] .stRadio label:hover {
+        background: rgba(255, 255, 255, 0.10);
+    }
+    section[data-testid="stSidebar"] .stRadio label:has(input:checked) {
+        background: #0F766E !important;
+        border-color: rgba(255, 255, 255, 0.18) !important;
+        font-weight: 600;
+    }
+    section[data-testid="stSidebar"] .stRadio label > div:first-child {
+        display: none !important;
+    }
+
+    /* Page hero strip */
+    .page-header {
+        margin-bottom: 1.2rem;
+    }
+    .page-eyebrow {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: #0F766E;
+        background: #CCFBF1;
+        padding: 3px 10px;
+        border-radius: 999px;
+        margin-bottom: 8px;
+    }
+    .page-title {
+        font-size: 1.85rem;
+        font-weight: 800;
+        color: #0F2A44;
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+        margin: 0 0 4px 0;
+    }
+    .page-subtitle {
+        font-size: 0.94rem;
+        color: #64748B;
+        margin: 0;
+    }
+
+    /* KPI metric cards */
     .metric-card {
         background: #FFFFFF;
-        border-radius: 12px;
-        padding: 18px 20px;
-        border-left: 5px solid #0D9488;
-        box-shadow: 0 2px 8px rgba(15, 42, 68, 0.06);
+        border-radius: 14px;
+        padding: 16px 20px;
+        border: 1px solid #E2E8F0;
+        border-top: 3px solid #0F766E;
+        box-shadow: 0 2px 10px rgba(15, 42, 68, 0.04);
         margin-bottom: 12px;
+        height: 100%;
     }
     .metric-card.risk-high {
-        border-left-color: #DC2626;
+        border-top-color: #E11D48;
     }
     .metric-card.risk-medium {
-        border-left-color: #D97706;
+        border-top-color: #D97706;
     }
     .metric-card.risk-low {
-        border-left-color: #0D9488;
+        border-top-color: #0F766E;
     }
     .metric-label {
-        font-size: 0.85rem;
-        color: #475569;
-        margin-bottom: 4px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #64748B;
+        margin-bottom: 6px;
     }
     .metric-value {
-        font-size: 1.7rem;
-        font-weight: 700;
+        font-size: 1.65rem;
+        font-weight: 800;
         color: #0F2A44;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.15;
     }
+
+    /* Risk badges */
     .risk-badge {
         display: inline-block;
-        padding: 4px 12px;
+        padding: 5px 14px;
         border-radius: 999px;
-        font-weight: 600;
+        font-weight: 700;
         font-size: 0.85rem;
+        letter-spacing: 0.01em;
     }
     .badge-high {
-        background-color: #FEE2E2;
-        color: #991B1B;
+        background-color: #FFE4E6;
+        color: #BE123C;
     }
     .badge-medium {
         background-color: #FEF3C7;
-        color: #92400E;
+        color: #B45309;
     }
     .badge-low {
         background-color: #CCFBF1;
-        color: #115E59;
+        color: #0F766E;
     }
+
+    /* Action callout card */
     .action-box {
         background: #FFFFFF;
-        border-radius: 10px;
-        padding: 14px 18px;
+        border-radius: 12px;
+        padding: 16px 20px;
         border: 1px solid #E2E8F0;
-        margin-bottom: 10px;
+        border-left: 5px solid #0F766E;
+        box-shadow: 0 2px 8px rgba(15, 42, 68, 0.04);
+        margin: 8px 0 18px 0;
     }
+    .action-box.risk-high {
+        background: #FFF1F2;
+        border-color: #FECDD3;
+        border-left-color: #E11D48;
+    }
+    .action-box.risk-medium {
+        background: #FFFBEB;
+        border-color: #FDE68A;
+        border-left-color: #D97706;
+    }
+    .action-box.risk-low {
+        background: #F0FDFA;
+        border-color: #99F6E4;
+        border-left-color: #0F766E;
+    }
+    .action-title {
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #475569;
+        margin-bottom: 3px;
+    }
+    .action-text {
+        font-size: 1.02rem;
+        font-weight: 700;
+        color: #0F2A44;
+        margin-bottom: 2px;
+    }
+    .action-reason {
+        font-size: 0.88rem;
+        color: #475569;
+    }
+
+    /* Panel card for charts & customer profile */
+    .panel-card {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 14px;
+        padding: 18px 20px;
+        box-shadow: 0 2px 10px rgba(15, 42, 68, 0.04);
+        margin-bottom: 14px;
+    }
+    .panel-title {
+        font-size: 1.0rem;
+        font-weight: 700;
+        color: #0F2A44;
+        margin: 0 0 12px 0;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #F1F5F9;
+    }
+    .profile-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    .profile-item {
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        border-radius: 10px;
+        padding: 10px 12px;
+    }
+    .profile-k {
+        font-size: 0.72rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #64748B;
+        margin-bottom: 2px;
+    }
+    .profile-v {
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: #0F2A44;
+    }
+
+    /* Download button */
     .stDownloadButton button, .stDownloadButton button p, .stDownloadButton button span {
         background-color: #0F2A44 !important;
         color: #FFFFFF !important;
         border: none !important;
-        border-radius: 8px !important;
+        border-radius: 9px !important;
+        font-weight: 600 !important;
+        padding: 0.5rem 1.1rem !important;
     }
     .stDownloadButton button:hover {
         background-color: #0F766E !important;
@@ -369,6 +595,19 @@ def render_risk_badge(level: str) -> str:
     return f'<span class="risk-badge {cls}">{level} Risk</span>'
 
 
+def render_page_header(eyebrow: str, title: str, subtitle: str):
+    st.markdown(
+        f"""
+        <div class="page-header">
+            <div class="page-eyebrow">{eyebrow}</div>
+            <h1 class="page-title">{title}</h1>
+            <p class="page-subtitle">{subtitle}</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 # Sidebar
 st.sidebar.markdown("## 🛡️ ChurnGuard")
 st.sidebar.caption("Customer Churn Prediction & Retention Dashboard")
@@ -520,8 +759,7 @@ if not scored_using_ml:
 
 # Page 1: Risk Prediction
 if page == "Risk Prediction":
-    st.title("Customer Churn Risk Prediction")
-    st.caption("Upload customer records to score churn probability and segment into High, Medium, and Low risk tiers.")
+    render_page_header("Live Scoring · Portfolio Overview", "Customer Churn Risk Prediction", "Upload customer records to score churn probability and segment into High, Medium, and Low risk tiers.")
 
     total_customers = len(df)
     high_count = int((df["risk_level"] == "High").sum())
@@ -590,64 +828,140 @@ if page == "Risk Prediction":
 
 # Page 2: SHAP & Customer Lookup
 elif page == "SHAP & Customer Lookup":
-    st.title("Customer Risk Explanation (SHAP)")
-    st.caption("Inspect individual customer profiles and see what drives each churn prediction.")
+    render_page_header(
+        "Explainable AI · Individual Risk",
+        "Customer Risk Explanation (SHAP)",
+        "Inspect why a specific subscriber is flagged and match drivers to a tailored retention offer.",
+    )
 
     id_col = "customerID" if "customerID" in df.columns else None
-    if id_col:
-        selected_id = st.selectbox("Select Customer ID", df.sort_values("churn_probability", ascending=False)[id_col].astype(str).tolist())
-        row = df[df[id_col].astype(str) == selected_id].iloc[0]
-        row_idx = df.index[df[id_col].astype(str) == selected_id][0]
-    else:
-        row_idx = st.number_input("Select Row Index", min_value=0, max_value=len(df) - 1, value=0, step=1)
-        row = df.iloc[int(row_idx)]
+    sel_col, spacer_col = st.columns([1.4, 2.6])
+    with sel_col:
+        if id_col:
+            selected_id = st.selectbox(
+                "Select Customer ID (sorted by highest churn risk)",
+                df.sort_values("churn_probability", ascending=False)[id_col].astype(str).tolist(),
+            )
+            row = df[df[id_col].astype(str) == selected_id].iloc[0]
+            row_idx = df.index[df[id_col].astype(str) == selected_id][0]
+        else:
+            row_idx = st.number_input("Select Row Index", min_value=0, max_value=len(df) - 1, value=0, step=1)
+            row = df.iloc[int(row_idx)]
 
-    c1, c2, c3 = st.columns(3)
+    risk_cls = f"risk-{row['risk_level'].lower()}"
+    c1, c2, c3, c4 = st.columns(4)
     with c1:
-        render_metric_card("Churn Probability", f"{row['churn_probability']:.1%}", f"risk-{row['risk_level'].lower()}")
+        render_metric_card("Churn Probability", f"{row['churn_probability']:.1%}", risk_cls)
     with c2:
-        st.markdown(f"<div class='metric-card'><div class='metric-label'>Risk Level</div><div style='margin-top:8px'>{render_risk_badge(row['risk_level'])}</div></div>", unsafe_allow_html=True)
+        st.markdown(
+            f"<div class='metric-card {risk_cls}'><div class='metric-label'>Risk Level</div><div style='margin-top:6px'>{render_risk_badge(row['risk_level'])}</div></div>",
+            unsafe_allow_html=True,
+        )
     with c3:
         mc = f"${row['MonthlyCharges']:,.2f}" if "MonthlyCharges" in row else "N/A"
         render_metric_card("Monthly Charges", mc)
+    with c4:
+        ten_txt = f"{int(row['tenure'])} mo" if "tenure" in row else "N/A"
+        render_metric_card("Tenure", ten_txt)
 
     st.markdown(
         f"""
-        <div class="action-box">
-            <strong>Recommended Action:</strong> {row['recommended_action']}<br>
-            <span style="color:#475569;">{row['action_reason']}</span>
+        <div class="action-box {risk_cls}">
+            <div class="action-title">Recommended Retention Action</div>
+            <div class="action-text">{row['recommended_action']}</div>
+            <div class="action-reason">{row['action_reason']}</div>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    if scored_using_ml:
-        try:
-            import shap
+    left_col, right_col = st.columns([1.35, 1.0], gap="large")
 
-            X_all = prepare_model_input(df, model, pipeline)
-            row_pos = df.index.get_loc(row_idx)
-            X_one = X_all.iloc[[row_pos]] if hasattr(X_all, "iloc") else X_all[row_pos : row_pos + 1]
-            explainer = shap.Explainer(model, X_all[: min(200, len(X_all))])
-            shap_vals = explainer(X_one)
-            fig, ax = plt.subplots(figsize=(7.5, 4.0))
-            shap.plots.bar(shap_vals[0], max_display=10, show=False)
-            st.pyplot(plt.gcf())
-            plt.close("all")
-        except Exception as e:
-            st.info(f"SHAP explanation could not be computed for the loaded model ({e}). Key customer attributes are shown below.")
-    else:
-        st.info("Upload `best_model.pkl` in the sidebar to compute live SHAP feature attributions.")
+    with left_col:
+        st.markdown("<div class='panel-card'><div class='panel-title'>Top SHAP Feature Drivers (Log-Odds Impact)</div>", unsafe_allow_html=True)
+        if scored_using_ml:
+            try:
+                import shap
 
-    st.subheader("Customer Profile")
-    profile_cols = [c for c in ["Contract", "tenure", "tenure_group", "MonthlyCharges", "TotalCharges", "avg_monthly_spend", "PaymentMethod", "InternetService", "TechSupport", "OnlineSecurity"] if c in df.columns]
-    if profile_cols:
-        st.table(pd.DataFrame({"Attribute": profile_cols, "Value": [str(row[c]) for c in profile_cols]}))
+                X_all = prepare_model_input(df, model, pipeline)
+                row_pos = df.index.get_loc(row_idx)
+                X_one = X_all.iloc[[row_pos]] if hasattr(X_all, "iloc") else X_all[row_pos : row_pos + 1]
+                explainer = shap.Explainer(model, X_all[: min(200, len(X_all))])
+                sv = explainer(X_one)[0]
+
+                vals = np.array(sv.values, dtype=float)
+                names = list(sv.feature_names) if sv.feature_names is not None else [f"f{i}" for i in range(len(vals))]
+                # Clean readable feature labels
+                clean_names = [n.replace("_", " ").replace("Contract ", "Contract: ").replace("PaymentMethod ", "Payment: ").replace("InternetService ", "Internet: ") for n in names]
+                top_k = 8
+                order = np.argsort(np.abs(vals))[-top_k:]
+                t_vals = vals[order]
+                t_labels = [clean_names[i] for i in order]
+                bar_colors = ["#E11D48" if v > 0 else "#0F766E" for v in t_vals]
+
+                fig, ax = plt.subplots(figsize=(6.4, 3.85))
+                fig.patch.set_facecolor("#FFFFFF")
+                ax.set_facecolor("#FFFFFF")
+                bars = ax.barh(t_labels, t_vals, color=bar_colors, height=0.62, edgecolor="none")
+                ax.axvline(0, color="#94A3B8", linewidth=1.0)
+                max_abs = max(np.max(np.abs(t_vals)), 0.1)
+                ax.set_xlim(-max_abs * 1.32 if np.min(t_vals) < 0 else -max_abs * 0.08, max_abs * 1.28)
+                ax.tick_params(axis="y", labelsize=9.2, colors="#0F2A44")
+                ax.tick_params(axis="x", labelsize=8.5, colors="#64748B")
+                ax.set_xlabel("Red pushes toward Churn · Teal pushes toward Stay", fontsize=8.5, color="#64748B", labelpad=8)
+                ax.grid(axis="x", linestyle="--", alpha=0.35, color="#CBD5E1")
+                ax.set_axisbelow(True)
+                for spine in ("top", "right", "left"):
+                    ax.spines[spine].set_visible(False)
+                ax.spines["bottom"].set_color("#E2E8F0")
+
+                for bar, v in zip(bars, t_vals):
+                    pad = max_abs * 0.03
+                    xpos = v + pad if v >= 0 else v - pad
+                    ha = "left" if v >= 0 else "right"
+                    col = "#BE123C" if v >= 0 else "#0F766E"
+                    ax.text(xpos, bar.get_y() + bar.get_height() / 2, f"{v:+.2f}", va="center", ha=ha, fontsize=8.6, fontweight="bold", color=col)
+
+                fig.tight_layout(pad=1.1)
+                st.pyplot(fig, use_container_width=True)
+                plt.close(fig)
+            except Exception as e:
+                st.info(f"SHAP explanation could not be computed for the loaded model ({e}).")
+        else:
+            st.info("Upload `best_model.pkl` in the sidebar to compute live SHAP feature attributions.")
+        st.markdown("</div>", unsafe_allow_html=True)
+
+    with right_col:
+        st.markdown("<div class='panel-card'><div class='panel-title'>Subscriber Profile</div>", unsafe_allow_html=True)
+        field_specs = [
+            ("Contract", "Contract"),
+            ("Tenure Group", "tenure_group"),
+            ("Payment Method", "PaymentMethod"),
+            ("Internet Service", "InternetService"),
+            ("Tech Support", "TechSupport"),
+            ("Online Security", "OnlineSecurity"),
+            ("Total Charges", "TotalCharges"),
+            ("Avg Monthly Spend", "avg_monthly_spend"),
+        ]
+        tiles = []
+        for label, col in field_specs:
+            if col in df.columns:
+                val = row[col]
+                if col in ("TotalCharges", "avg_monthly_spend"):
+                    try:
+                        val_str = f"${float(val):,.2f}"
+                    except Exception:
+                        val_str = str(val)
+                else:
+                    val_str = str(val)
+                tiles.append(
+                    f'<div class="profile-item"><div class="profile-k">{label}</div><div class="profile-v">{val_str}</div></div>'
+                )
+        st.markdown(f'<div class="profile-grid">{"".join(tiles)}</div></div>', unsafe_allow_html=True)
 
 # Page 3: Business Insights
 elif page == "Business Insights":
-    st.title("Business Insights & Churn Drivers")
-    st.caption("Live exploratory breakdown computed directly from the uploaded customer dataset.")
+    render_page_header("Exploratory Analytics · Live Data", "Business Insights & Churn Drivers", "Live exploratory breakdown computed directly from the uploaded customer dataset.")
 
     has_churn = "Churn" in df.columns
     if has_churn:
@@ -736,8 +1050,7 @@ elif page == "Business Insights":
 
 # Page 4: Retention Actions
 elif page == "Retention Actions":
-    st.title("Retention Actions Playbook")
-    st.caption("Prioritized outreach queue mapping risk drivers to concrete retention offers.")
+    render_page_header("Decision Layer · Exportable Queue", "Retention Actions Playbook", "Prioritized outreach queue mapping risk drivers to concrete retention offers.")
 
     high_df = df[df["risk_level"] == "High"].copy()
     c1, c2, c3 = st.columns(3)
@@ -788,8 +1101,7 @@ elif page == "Retention Actions":
 
 # Page 5: Model Comparison & SHAP Gallery
 elif page == "Model Comparison":
-    st.title("Model Comparison & Diagnostics")
-    st.caption("Tracks Recall, Precision, F1-score, and ROC-AUC across baseline and tuned models.")
+    render_page_header("Validation · Benchmark Results", "Model Comparison & Diagnostics", "Tracks Recall, Precision, F1-score, and ROC-AUC across baseline and tuned models.")
 
     comp_df = None
     comp_source = None
