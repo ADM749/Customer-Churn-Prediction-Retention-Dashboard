@@ -17,33 +17,36 @@ st.set_page_config(
 
 CUSTOM_CSS = """
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
     html, body, [class*="css"] {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
     }
 
-    /* Main canvas & top header (eliminates black Streamlit header bar in dark mode) */
+    /* Main canvas with subtle geometric dot-grid texture */
     .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
-        background-color: #F4F7FA !important;
-        color: #1E293B !important;
+        background-color: #F5F7FF !important;
+        background-image: radial-gradient(rgba(79, 70, 229, 0.08) 1px, transparent 1px) !important;
+        background-size: 22px 22px !important;
+        color: #1E1B4B !important;
     }
     header[data-testid="stHeader"] {
-        background-color: #F4F7FA !important;
-        border-bottom: 1px solid #E2E8F0;
+        background-color: rgba(245, 247, 255, 0.88) !important;
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid rgba(79, 70, 229, 0.10);
     }
     header[data-testid="stHeader"] * {
-        color: #475569 !important;
+        color: #4338CA !important;
     }
     .block-container {
-        padding-top: 1.8rem !important;
+        padding-top: 3.8rem !important;
         padding-bottom: 2.5rem !important;
         max-width: 1280px;
     }
 
-    /* Main typography */
+    /* Typography */
     .stApp h1, .stApp h2, .stApp h3, .stApp h4 {
-        color: #0F2A44 !important;
+        color: #1E1B4B !important;
         letter-spacing: -0.02em;
     }
     .stApp [data-testid="stMarkdownContainer"] p,
@@ -54,48 +57,42 @@ CUSTOM_CSS = """
         color: #334155 !important;
     }
 
-    /* Force clean light styling on selectboxes / inputs / multiselects even under dark OS theme */
+    /* Light clean native inputs */
     .stMain div[data-baseweb="select"] > div,
     .stMain input[type="number"],
     .stMain input[type="text"] {
         background-color: #FFFFFF !important;
-        border: 1px solid #CBD5E1 !important;
-        border-radius: 10px !important;
-        color: #0F2A44 !important;
-        box-shadow: 0 1px 2px rgba(15, 42, 68, 0.04);
+        border: 1.5px solid #E0E7FF !important;
+        border-radius: 12px !important;
+        color: #1E1B4B !important;
+        box-shadow: 0 2px 6px rgba(79, 70, 229, 0.05);
     }
-    .stMain div[data-baseweb="select"] span,
-    .stMain div[data-baseweb="select"] div,
     .stMain div[data-baseweb="select"] input {
-        color: #0F2A44 !important;
+        color: #1E1B4B !important;
     }
-    .stMain div[data-baseweb="select"] svg {
-        fill: #475569 !important;
+    .stMain [data-baseweb="tag"],
+    .stMain [data-baseweb="tag"] span,
+    .stMain [data-baseweb="tag"] svg {
+        background: linear-gradient(135deg, #4F46E5, #7C3AED) !important;
+        color: #FFFFFF !important;
+        fill: #FFFFFF !important;
+        border-radius: 8px !important;
+        border: none !important;
     }
     div[data-baseweb="popover"] ul,
     div[data-baseweb="menu"] {
         background-color: #FFFFFF !important;
-        border: 1px solid #E2E8F0 !important;
+        border: 1px solid #E0E7FF !important;
+        border-radius: 10px !important;
     }
-    div[data-baseweb="menu"] li {
-        color: #0F2A44 !important;
-    }
-    div[data-baseweb="menu"] li:hover {
-        background-color: #F1F5F9 !important;
-    }
-    .stMain [data-baseweb="tag"] {
-        background-color: #0F2A44 !important;
-        color: #FFFFFF !important;
-        border-radius: 6px !important;
-    }
-    .stMain [data-baseweb="tag"] span {
-        color: #FFFFFF !important;
-    }
+    div[data-baseweb="menu"] li { color: #1E1B4B !important; }
+    div[data-baseweb="menu"] li:hover { background-color: #EEF2FF !important; }
 
-    /* Sidebar design */
+    /* Sidebar — deep midnight-indigo gradient with glow */
     section[data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #0B1F33 0%, #0F2A44 100%) !important;
-        border-right: 1px solid rgba(255, 255, 255, 0.06);
+        background: radial-gradient(circle at 10% 0%, rgba(124, 58, 237, 0.35), transparent 45%),
+                    linear-gradient(180deg, #0F172A 0%, #1E1B4B 100%) !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
     }
     section[data-testid="stSidebar"] h1,
     section[data-testid="stSidebar"] h2,
@@ -109,175 +106,285 @@ CUSTOM_CSS = """
         color: #E2E8F0 !important;
     }
     section[data-testid="stSidebar"] hr {
-        border-color: rgba(255, 255, 255, 0.12) !important;
+        border-color: rgba(165, 180, 252, 0.16) !important;
     }
-    /* Sidebar selectbox & uploader soften dark look */
     section[data-testid="stSidebar"] div[data-baseweb="select"] > div {
         background-color: rgba(255, 255, 255, 0.08) !important;
-        border: 1px solid rgba(255, 255, 255, 0.16) !important;
-        border-radius: 8px !important;
+        border: 1px solid rgba(165, 180, 252, 0.22) !important;
+        border-radius: 10px !important;
     }
     section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] {
         background-color: rgba(255, 255, 255, 0.06) !important;
-        border: 1px dashed rgba(255, 255, 255, 0.25) !important;
-        border-radius: 10px !important;
+        border: 1.5px dashed rgba(165, 180, 252, 0.35) !important;
+        border-radius: 12px !important;
     }
     section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] button {
-        background-color: rgba(15, 118, 110, 0.85) !important;
+        background: linear-gradient(135deg, #4F46E5, #7C3AED) !important;
         color: #FFFFFF !important;
         border: none !important;
-        border-radius: 7px !important;
+        border-radius: 8px !important;
+        font-weight: 600 !important;
     }
+
+    /* Sidebar custom brand header */
+    .brand-box {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 10px;
+    }
+    .brand-logo {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 60%, #06B6D4 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 1.05rem;
+        color: #FFFFFF;
+        box-shadow: 0 6px 18px rgba(99, 102, 241, 0.45);
+        flex-shrink: 0;
+    }
+    .brand-name {
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: #FFFFFF;
+        line-height: 1.15;
+    }
+    .brand-sub {
+        font-size: 0.72rem;
+        color: #A5B4FC;
+        font-weight: 500;
+    }
+
     /* Sidebar nav pills */
-    section[data-testid="stSidebar"] .stRadio > div {
-        gap: 6px !important;
+    section[data-testid="stSidebar"] .stRadio > label {
+        font-size: 0.70rem !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.10em !important;
+        color: #A5B4FC !important;
+        margin-bottom: 6px !important;
     }
-    section[data-testid="stSidebar"] .stRadio label {
+    section[data-testid="stSidebar"] div[role="radiogroup"] { gap: 6px !important; }
+    section[data-testid="stSidebar"] div[role="radiogroup"] label {
         background: rgba(255, 255, 255, 0.04);
-        border: 1px solid transparent;
-        border-radius: 8px;
-        padding: 8px 12px !important;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 10px;
+        padding: 9px 13px !important;
         margin: 0 !important;
         width: 100%;
-        transition: all 0.15s ease;
+        transition: all 0.18s ease;
     }
-    section[data-testid="stSidebar"] .stRadio label:hover {
-        background: rgba(255, 255, 255, 0.10);
+    section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+        background: rgba(99, 102, 241, 0.22);
+        border-color: rgba(165, 180, 252, 0.25);
+        transform: translateX(2px);
     }
-    section[data-testid="stSidebar"] .stRadio label:has(input:checked) {
-        background: #0F766E !important;
-        border-color: rgba(255, 255, 255, 0.18) !important;
-        font-weight: 600;
+    section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
+        background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%) !important;
+        border-color: rgba(255, 255, 255, 0.22) !important;
+        box-shadow: 0 4px 14px rgba(79, 70, 229, 0.45);
+        font-weight: 700;
     }
-    section[data-testid="stSidebar"] .stRadio label > div:first-child {
+    section[data-testid="stSidebar"] div[role="radiogroup"] label > div:first-child {
         display: none !important;
     }
 
-    /* Page hero strip */
-    .page-header {
-        margin-bottom: 1.2rem;
+    /* Gradient Hero Banner with decorative geometric orbs */
+    .hero-banner {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(125deg, #1E1B4B 0%, #3730A3 52%, #6D28D9 100%);
+        border-radius: 20px;
+        padding: 26px 30px;
+        margin-bottom: 1.35rem;
+        box-shadow: 0 12px 30px rgba(49, 46, 129, 0.22);
     }
-    .page-eyebrow {
+    .hero-banner::before {
+        content: "";
+        position: absolute;
+        width: 240px;
+        height: 240px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(6, 182, 212, 0.35), transparent 70%);
+        top: -90px;
+        right: -40px;
+    }
+    .hero-banner::after {
+        content: "";
+        position: absolute;
+        width: 140px;
+        height: 140px;
+        border-radius: 32px;
+        transform: rotate(28deg);
+        border: 2px solid rgba(255, 255, 255, 0.14);
+        bottom: -55px;
+        right: 110px;
+    }
+    .hero-eyebrow {
+        position: relative;
+        z-index: 1;
         display: inline-block;
-        font-size: 0.72rem;
+        font-size: 0.70rem;
         font-weight: 700;
-        letter-spacing: 0.09em;
+        letter-spacing: 0.10em;
         text-transform: uppercase;
-        color: #0F766E;
-        background: #CCFBF1;
-        padding: 3px 10px;
+        color: #E0E7FF;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        padding: 4px 12px;
         border-radius: 999px;
-        margin-bottom: 8px;
+        margin-bottom: 10px;
     }
-    .page-title {
+    .hero-title {
+        position: relative;
+        z-index: 1;
         font-size: 1.85rem;
         font-weight: 800;
-        color: #0F2A44;
+        color: #FFFFFF !important;
         line-height: 1.2;
         letter-spacing: -0.025em;
-        margin: 0 0 4px 0;
+        margin: 0 0 6px 0;
     }
-    .page-subtitle {
+    .hero-subtitle {
+        position: relative;
+        z-index: 1;
         font-size: 0.94rem;
-        color: #64748B;
+        color: #C7D2FE !important;
         margin: 0;
+        max-width: 720px;
     }
 
-    /* KPI metric cards */
+    /* KPI cards with rounded icon badges & subtle hover lift */
     .metric-card {
+        position: relative;
+        overflow: hidden;
         background: #FFFFFF;
-        border-radius: 14px;
-        padding: 16px 20px;
-        border: 1px solid #E2E8F0;
-        border-top: 3px solid #0F766E;
-        box-shadow: 0 2px 10px rgba(15, 42, 68, 0.04);
-        margin-bottom: 12px;
-        height: 100%;
+        border-radius: 16px;
+        padding: 18px 20px;
+        border: 1px solid #E0E7FF;
+        box-shadow: 0 4px 14px rgba(79, 70, 229, 0.06);
+        margin-bottom: 14px;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    .metric-card.risk-high {
-        border-top-color: #E11D48;
+    .metric-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(79, 70, 229, 0.12);
     }
-    .metric-card.risk-medium {
-        border-top-color: #D97706;
+    .metric-card::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #4F46E5, #06B6D4);
     }
-    .metric-card.risk-low {
-        border-top-color: #0F766E;
+    .metric-card.risk-high::before {
+        background: linear-gradient(90deg, #F43F5E, #FB7185);
+    }
+    .metric-card.risk-medium::before {
+        background: linear-gradient(90deg, #F59E0B, #FBBF24);
+    }
+    .metric-card.risk-low::before {
+        background: linear-gradient(90deg, #10B981, #06B6D4);
+    }
+    .metric-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
     }
     .metric-label {
-        font-size: 0.78rem;
-        font-weight: 600;
+        font-size: 0.76rem;
+        font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.05em;
         color: #64748B;
-        margin-bottom: 6px;
     }
+    .metric-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        background: #EEF2FF;
+        color: #4F46E5;
+    }
+    .metric-card.risk-high .metric-icon { background: #FFE4E6; color: #E11D48; }
+    .metric-card.risk-medium .metric-icon { background: #FEF3C7; color: #D97706; }
+    .metric-card.risk-low .metric-icon { background: #D1FAE5; color: #059669; }
     .metric-value {
-        font-size: 1.65rem;
+        font-size: 1.68rem;
         font-weight: 800;
-        color: #0F2A44;
+        color: #1E1B4B;
         font-variant-numeric: tabular-nums;
         line-height: 1.15;
     }
 
-    /* Risk badges */
+    /* Pill risk badges */
     .risk-badge {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
         padding: 5px 14px;
         border-radius: 999px;
         font-weight: 700;
         font-size: 0.85rem;
-        letter-spacing: 0.01em;
     }
-    .badge-high {
-        background-color: #FFE4E6;
-        color: #BE123C;
+    .badge-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        display: inline-block;
     }
-    .badge-medium {
-        background-color: #FEF3C7;
-        color: #B45309;
-    }
-    .badge-low {
-        background-color: #CCFBF1;
-        color: #0F766E;
-    }
+    .badge-high { background: #FFE4E6; color: #BE123C; }
+    .badge-high .badge-dot { background: #F43F5E; }
+    .badge-medium { background: #FEF3C7; color: #B45309; }
+    .badge-medium .badge-dot { background: #F59E0B; }
+    .badge-low { background: #D1FAE5; color: #047857; }
+    .badge-low .badge-dot { background: #10B981; }
 
     /* Action callout card */
     .action-box {
         background: #FFFFFF;
-        border-radius: 12px;
+        border-radius: 14px;
         padding: 16px 20px;
-        border: 1px solid #E2E8F0;
-        border-left: 5px solid #0F766E;
-        box-shadow: 0 2px 8px rgba(15, 42, 68, 0.04);
+        border: 1px solid #E0E7FF;
+        border-left: 5px solid #4F46E5;
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.05);
         margin: 8px 0 18px 0;
     }
     .action-box.risk-high {
-        background: #FFF1F2;
+        background: linear-gradient(90deg, #FFF1F2 0%, #FFFFFF 65%);
         border-color: #FECDD3;
-        border-left-color: #E11D48;
+        border-left-color: #F43F5E;
     }
     .action-box.risk-medium {
-        background: #FFFBEB;
+        background: linear-gradient(90deg, #FFFBEB 0%, #FFFFFF 65%);
         border-color: #FDE68A;
-        border-left-color: #D97706;
+        border-left-color: #F59E0B;
     }
     .action-box.risk-low {
-        background: #F0FDFA;
-        border-color: #99F6E4;
-        border-left-color: #0F766E;
+        background: linear-gradient(90deg, #ECFDF5 0%, #FFFFFF 65%);
+        border-color: #A7F3D0;
+        border-left-color: #10B981;
     }
     .action-title {
-        font-size: 0.78rem;
-        font-weight: 700;
+        font-size: 0.72rem;
+        font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
+        letter-spacing: 0.08em;
         color: #475569;
-        margin-bottom: 3px;
+        margin-bottom: 4px;
     }
     .action-text {
-        font-size: 1.02rem;
+        font-size: 1.04rem;
         font-weight: 700;
-        color: #0F2A44;
+        color: #1E1B4B;
         margin-bottom: 2px;
     }
     .action-reason {
@@ -285,22 +392,22 @@ CUSTOM_CSS = """
         color: #475569;
     }
 
-    /* Panel card for charts & customer profile */
+    /* Panel cards & Subscriber Profile tiles */
     .panel-card {
         background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 14px;
+        border: 1px solid #E0E7FF;
+        border-radius: 16px;
         padding: 18px 20px;
-        box-shadow: 0 2px 10px rgba(15, 42, 68, 0.04);
+        box-shadow: 0 4px 14px rgba(79, 70, 229, 0.05);
         margin-bottom: 14px;
     }
     .panel-title {
-        font-size: 1.0rem;
+        font-size: 0.98rem;
         font-weight: 700;
-        color: #0F2A44;
+        color: #1E1B4B;
         margin: 0 0 12px 0;
         padding-bottom: 8px;
-        border-bottom: 1px solid #F1F5F9;
+        border-bottom: 1px solid #EEF2FF;
     }
     .profile-grid {
         display: grid;
@@ -308,36 +415,55 @@ CUSTOM_CSS = """
         gap: 10px;
     }
     .profile-item {
-        background: #F8FAFC;
-        border: 1px solid #E2E8F0;
-        border-radius: 10px;
-        padding: 10px 12px;
+        background: linear-gradient(135deg, #F8FAFC 0%, #EEF2FF 100%);
+        border: 1px solid #E0E7FF;
+        border-radius: 12px;
+        padding: 11px 13px;
     }
     .profile-k {
-        font-size: 0.72rem;
-        font-weight: 600;
+        font-size: 0.69rem;
+        font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.04em;
-        color: #64748B;
-        margin-bottom: 2px;
+        letter-spacing: 0.05em;
+        color: #6366F1;
+        margin-bottom: 3px;
     }
     .profile-v {
-        font-size: 0.92rem;
+        font-size: 0.93rem;
         font-weight: 700;
-        color: #0F2A44;
+        color: #1E1B4B;
     }
 
-    /* Download button */
-    .stDownloadButton button, .stDownloadButton button p, .stDownloadButton button span {
-        background-color: #0F2A44 !important;
+    /* Alerts & inline code badges */
+    .stMain [data-testid="stAlert"] {
+        background-color: #EEF2FF !important;
+        border: 1px solid #C7D2FE !important;
+        border-radius: 12px !important;
+    }
+    .stMain [data-testid="stAlert"] * { color: #312E81 !important; }
+    .stMain code {
+        background-color: #E0E7FF !important;
+        color: #3730A3 !important;
+        border-radius: 6px !important;
+        padding: 2px 7px !important;
+        font-size: 0.85em !important;
+        font-weight: 600 !important;
+    }
+
+    /* Gradient Download button */
+    .stApp .stDownloadButton button {
+        background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%) !important;
         color: #FFFFFF !important;
         border: none !important;
-        border-radius: 9px !important;
-        font-weight: 600 !important;
-        padding: 0.5rem 1.1rem !important;
+        border-radius: 10px !important;
+        font-weight: 700 !important;
+        padding: 0.58rem 1.3rem !important;
+        box-shadow: 0 4px 14px rgba(79, 70, 229, 0.30);
     }
-    .stDownloadButton button:hover {
-        background-color: #0F766E !important;
+    .stApp .stDownloadButton button * { color: #FFFFFF !important; }
+    .stApp .stDownloadButton button:hover {
+        background: linear-gradient(135deg, #4338CA 0%, #6D28D9 100%) !important;
+        box-shadow: 0 6px 18px rgba(79, 70, 229, 0.42);
     }
 </style>
 """
@@ -577,12 +703,15 @@ def recommend_retention_action(row: pd.Series) -> tuple[str, str]:
     )
 
 
-def render_metric_card(label: str, value: str, variant: str = ""):
+def render_metric_card(label: str, value: str, variant: str = "", icon: str = "📊"):
     cls = f"metric-card {variant}".strip()
     st.markdown(
         f"""
         <div class="{cls}">
-            <div class="metric-label">{label}</div>
+            <div class="metric-top">
+                <div class="metric-label">{label}</div>
+                <div class="metric-icon">{icon}</div>
+            </div>
             <div class="metric-value">{value}</div>
         </div>
         """,
@@ -592,25 +721,60 @@ def render_metric_card(label: str, value: str, variant: str = ""):
 
 def render_risk_badge(level: str) -> str:
     cls = {"High": "badge-high", "Medium": "badge-medium", "Low": "badge-low"}.get(level, "badge-low")
-    return f'<span class="risk-badge {cls}">{level} Risk</span>'
+    return f'<span class="risk-badge {cls}"><span class="badge-dot"></span>{level} Risk</span>'
 
 
 def render_page_header(eyebrow: str, title: str, subtitle: str):
     st.markdown(
         f"""
-        <div class="page-header">
-            <div class="page-eyebrow">{eyebrow}</div>
-            <h1 class="page-title">{title}</h1>
-            <p class="page-subtitle">{subtitle}</p>
+        <div class="hero-banner">
+            <div class="hero-eyebrow">{eyebrow}</div>
+            <h1 class="hero-title">{title}</h1>
+            <p class="hero-subtitle">{subtitle}</p>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
 
+def render_risk_gauge_svg(prob: float, level: str) -> str:
+    color = {"High": "#F43F5E", "Medium": "#F59E0B", "Low": "#10B981"}.get(level, "#4F46E5")
+    track = "#E0E7FF"
+    pct = max(0.0, min(1.0, float(prob)))
+    r = 38
+    circ = 2 * np.pi * r
+    dash = circ * pct
+    return f"""
+    <div style="display:flex;align-items:center;gap:14px;">
+        <svg width="92" height="92" viewBox="0 0 92 92">
+            <circle cx="46" cy="46" r="{r}" fill="none" stroke="{track}" stroke-width="10"/>
+            <circle cx="46" cy="46" r="{r}" fill="none" stroke="{color}" stroke-width="10"
+                stroke-linecap="round"
+                stroke-dasharray="{dash:.1f} {circ:.1f}"
+                transform="rotate(-90 46 46)"/>
+            <text x="46" y="51" text-anchor="middle" font-size="16" font-weight="800" fill="#1E1B4B">{pct:.0%}</text>
+        </svg>
+        <div>
+            <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#64748B;">Churn Risk</div>
+            <div style="margin-top:4px;">{render_risk_badge(level)}</div>
+        </div>
+    </div>
+    """
+
+
 # Sidebar
-st.sidebar.markdown("## 🛡️ ChurnGuard")
-st.sidebar.caption("Customer Churn Prediction & Retention Dashboard")
+st.sidebar.markdown(
+    """
+    <div class="brand-box">
+        <div class="brand-logo">CG</div>
+        <div>
+            <div class="brand-name">ChurnGuard</div>
+            <div class="brand-sub">Retention Intelligence</div>
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 page = st.sidebar.radio(
     "Navigate",
@@ -699,6 +863,10 @@ uploaded_csv = st.sidebar.file_uploader("Upload Telco CSV", type=["csv"])
 raw_df = None
 if uploaded_csv is not None:
     raw_df = pd.read_csv(uploaded_csv)
+elif Path("Data Processed/clean_data(1).csv").exists():
+    raw_df = pd.read_csv("Data Processed/clean_data(1).csv")
+elif Path("Data Processed/clean_data.csv").exists():
+    raw_df = pd.read_csv("Data Processed/clean_data.csv")
 elif Path("clean_data.csv").exists():
     raw_df = pd.read_csv("clean_data.csv")
 elif Path("data/clean_data.csv").exists():
@@ -773,45 +941,62 @@ if page == "Risk Prediction":
 
     c1, c2, c3, c4 = st.columns(4)
     with c1:
-        render_metric_card("Customers Scored", f"{total_customers:,}")
+        render_metric_card("Customers Scored", f"{total_customers:,}", "", "👥")
     with c2:
-        render_metric_card("High Risk", f"{high_count:,} ({high_count / max(total_customers, 1):.1%})", "risk-high")
+        render_metric_card("High Risk", f"{high_count:,} ({high_count / max(total_customers, 1):.1%})", "risk-high", "🔥")
     with c3:
-        render_metric_card("Medium Risk", f"{med_count:,} ({med_count / max(total_customers, 1):.1%})", "risk-medium")
+        render_metric_card("Medium Risk", f"{med_count:,} ({med_count / max(total_customers, 1):.1%})", "risk-medium", "⚡")
     with c4:
-        render_metric_card("High-Risk Monthly Rev", f"${monthly_at_risk:,.0f}", "risk-high")
+        render_metric_card("High-Risk Monthly Rev", f"${monthly_at_risk:,.0f}", "risk-high", "💸")
 
     col_left, col_right = st.columns([1, 1])
     with col_left:
-        st.subheader("Risk Tier Distribution")
-        fig, ax = plt.subplots(figsize=(5.2, 3.3))
-        order = ["High", "Medium", "Low"]
-        counts = [int((df["risk_level"] == k).sum()) for k in order]
-        colors = ["#DC2626", "#D97706", "#0D9488"]
-        bars = ax.bar(order, counts, color=colors, width=0.55)
-        ax.set_ylabel("Customers")
-        ax.spines["top"].set_visible(False)
-        ax.spines["right"].set_visible(False)
-        for bar, val in zip(bars, counts):
-            ax.text(bar.get_x() + bar.get_width() / 2, val + max(counts) * 0.02, f"{val:,}", ha="center", fontsize=10, fontweight="bold")
+        st.markdown("<div class='panel-card'><div class='panel-title'>Risk Tier Share (Donut View)</div>", unsafe_allow_html=True)
+        fig, ax = plt.subplots(figsize=(5.2, 3.35))
+        fig.patch.set_facecolor("#FFFFFF")
+        ax.set_facecolor("#FFFFFF")
+        order = ["High Risk", "Medium Risk", "Low Risk"]
+        counts = [high_count, med_count, low_count]
+        colors = ["#F43F5E", "#F59E0B", "#10B981"]
+        wedges, _ = ax.pie(
+            counts,
+            colors=colors,
+            startangle=90,
+            counterclock=False,
+            wedgeprops=dict(width=0.42, edgecolor="#FFFFFF", linewidth=3),
+        )
+        ax.text(0, 0.08, f"{total_customers:,}", ha="center", va="center", fontsize=17, fontweight="bold", color="#1E1B4B")
+        ax.text(0, -0.17, "customers", ha="center", va="center", fontsize=9, color="#64748B")
+        legend_labels = [f"{lbl}: {cnt:,} ({cnt / max(total_customers, 1):.1%})" for lbl, cnt in zip(order, counts)]
+        ax.legend(wedges, legend_labels, loc="lower center", bbox_to_anchor=(0.5, -0.14), frameon=False, fontsize=8.5, ncol=1)
         fig.tight_layout()
-        st.pyplot(fig)
+        st.pyplot(fig, use_container_width=True)
         plt.close(fig)
+        st.markdown("</div>", unsafe_allow_html=True)
 
     with col_right:
-        st.subheader("Churn Probability Distribution")
-        fig, ax = plt.subplots(figsize=(5.2, 3.3))
-        ax.hist(df["churn_probability"], bins=20, color="#0F2A44", alpha=0.85, edgecolor="white")
-        ax.axvline(high_threshold, color="#DC2626", linestyle="--", linewidth=1.5, label=f"High ({high_threshold:.2f})")
-        ax.axvline(med_threshold, color="#D97706", linestyle="--", linewidth=1.5, label=f"Medium ({med_threshold:.2f})")
-        ax.set_xlabel("Churn Probability")
-        ax.set_ylabel("Customers")
-        ax.legend(frameon=False)
+        st.markdown("<div class='panel-card'><div class='panel-title'>Churn Probability Zones</div>", unsafe_allow_html=True)
+        fig, ax = plt.subplots(figsize=(5.2, 3.35))
+        fig.patch.set_facecolor("#FFFFFF")
+        ax.set_facecolor("#FFFFFF")
+        ax.axvspan(0, med_threshold, color="#D1FAE5", alpha=0.42, zorder=0)
+        ax.axvspan(med_threshold, high_threshold, color="#FEF3C7", alpha=0.42, zorder=0)
+        ax.axvspan(high_threshold, 1.0, color="#FFE4E6", alpha=0.45, zorder=0)
+        ax.hist(df["churn_probability"], bins=20, color="#4F46E5", alpha=0.88, edgecolor="#FFFFFF", linewidth=0.7, zorder=2)
+        ax.axvline(high_threshold, color="#F43F5E", linestyle="--", linewidth=1.8, label=f"High ({high_threshold:.2f})", zorder=3)
+        ax.axvline(med_threshold, color="#D97706", linestyle="--", linewidth=1.8, label=f"Medium ({med_threshold:.2f})", zorder=3)
+        ax.set_xlim(0, 1)
+        ax.set_xlabel("Churn Probability", fontsize=9, color="#475569")
+        ax.set_ylabel("Customers", fontsize=9, color="#475569")
+        ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, 1.12), ncol=2, fontsize=8.5)
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
+        ax.spines["left"].set_color("#E2E8F0")
+        ax.spines["bottom"].set_color("#E2E8F0")
         fig.tight_layout()
-        st.pyplot(fig)
+        st.pyplot(fig, use_container_width=True)
         plt.close(fig)
+        st.markdown("</div>", unsafe_allow_html=True)
 
     st.subheader("Scored Customers")
     risk_filter = st.multiselect("Filter by Risk Level", ["High", "Medium", "Low"], default=["High", "Medium", "Low"])
@@ -849,20 +1034,18 @@ elif page == "SHAP & Customer Lookup":
             row = df.iloc[int(row_idx)]
 
     risk_cls = f"risk-{row['risk_level'].lower()}"
-    c1, c2, c3, c4 = st.columns(4)
+    c1, c2, c3 = st.columns([1.45, 1.0, 1.0])
     with c1:
-        render_metric_card("Churn Probability", f"{row['churn_probability']:.1%}", risk_cls)
-    with c2:
         st.markdown(
-            f"<div class='metric-card {risk_cls}'><div class='metric-label'>Risk Level</div><div style='margin-top:6px'>{render_risk_badge(row['risk_level'])}</div></div>",
+            f"<div class='metric-card {risk_cls}' style='padding:12px 18px;'>{render_risk_gauge_svg(row['churn_probability'], row['risk_level'])}</div>",
             unsafe_allow_html=True,
         )
-    with c3:
+    with c2:
         mc = f"${row['MonthlyCharges']:,.2f}" if "MonthlyCharges" in row else "N/A"
-        render_metric_card("Monthly Charges", mc)
-    with c4:
+        render_metric_card("Monthly Charges", mc, "", "💳")
+    with c3:
         ten_txt = f"{int(row['tenure'])} mo" if "tenure" in row else "N/A"
-        render_metric_card("Tenure", ten_txt)
+        render_metric_card("Tenure", ten_txt, "", "⏱️")
 
     st.markdown(
         f"""
@@ -897,7 +1080,7 @@ elif page == "SHAP & Customer Lookup":
                 order = np.argsort(np.abs(vals))[-top_k:]
                 t_vals = vals[order]
                 t_labels = [clean_names[i] for i in order]
-                bar_colors = ["#E11D48" if v > 0 else "#0F766E" for v in t_vals]
+                bar_colors = ["#F43F5E" if v > 0 else "#4F46E5" for v in t_vals]
 
                 fig, ax = plt.subplots(figsize=(6.4, 3.85))
                 fig.patch.set_facecolor("#FFFFFF")
@@ -908,7 +1091,7 @@ elif page == "SHAP & Customer Lookup":
                 ax.set_xlim(-max_abs * 1.32 if np.min(t_vals) < 0 else -max_abs * 0.08, max_abs * 1.28)
                 ax.tick_params(axis="y", labelsize=9.2, colors="#0F2A44")
                 ax.tick_params(axis="x", labelsize=8.5, colors="#64748B")
-                ax.set_xlabel("Red pushes toward Churn · Teal pushes toward Stay", fontsize=8.5, color="#64748B", labelpad=8)
+                ax.set_xlabel("Coral pushes toward Churn · Indigo pushes toward Stay", fontsize=8.5, color="#64748B", labelpad=8)
                 ax.grid(axis="x", linestyle="--", alpha=0.35, color="#CBD5E1")
                 ax.set_axisbelow(True)
                 for spine in ("top", "right", "left"):
@@ -919,7 +1102,7 @@ elif page == "SHAP & Customer Lookup":
                     pad = max_abs * 0.03
                     xpos = v + pad if v >= 0 else v - pad
                     ha = "left" if v >= 0 else "right"
-                    col = "#BE123C" if v >= 0 else "#0F766E"
+                    col = "#BE123C" if v >= 0 else "#4338CA"
                     ax.text(xpos, bar.get_y() + bar.get_height() / 2, f"{v:+.2f}", va="center", ha=ha, fontsize=8.6, fontweight="bold", color=col)
 
                 fig.tight_layout(pad=1.1)
@@ -984,7 +1167,7 @@ elif page == "Business Insights":
             st.subheader(f"{metric_name} by Contract Type")
             grp = df_plot.groupby("Contract")["_target"].mean().sort_values(ascending=False)
             fig, ax = plt.subplots(figsize=(5.2, 3.4))
-            bars = ax.bar(grp.index, grp.values, color=["#DC2626", "#D97706", "#0D9488"][: len(grp)])
+            bars = ax.bar(grp.index, grp.values, color=["#F43F5E", "#F59E0B", "#10B981"][: len(grp)])
             ax.set_ylabel(metric_name)
             ax.spines["top"].set_visible(False)
             ax.spines["right"].set_visible(False)
@@ -1001,7 +1184,7 @@ elif page == "Business Insights":
             present = [o for o in order if o in df_plot["tenure_group"].unique()]
             grp = df_plot.groupby("tenure_group")["_target"].mean().reindex(present)
             fig, ax = plt.subplots(figsize=(5.2, 3.4))
-            bars = ax.bar(grp.index, grp.values, color="#0F2A44")
+            bars = ax.bar(grp.index, grp.values, color="#4F46E5")
             ax.set_ylabel(metric_name)
             ax.spines["top"].set_visible(False)
             ax.spines["right"].set_visible(False)
@@ -1017,7 +1200,7 @@ elif page == "Business Insights":
             st.subheader(f"{metric_name} by Payment Method")
             grp = df_plot.groupby("PaymentMethod")["_target"].mean().sort_values(ascending=True)
             fig, ax = plt.subplots(figsize=(5.2, 3.4))
-            bars = ax.barh(grp.index, grp.values, color="#0D9488")
+            bars = ax.barh(grp.index, grp.values, color="#7C3AED")
             ax.set_xlabel(metric_name)
             ax.spines["top"].set_visible(False)
             ax.spines["right"].set_visible(False)
@@ -1033,11 +1216,11 @@ elif page == "Business Insights":
             fig, ax = plt.subplots(figsize=(5.2, 3.4))
             ax.hist(
                 df_plot.loc[df_plot["risk_level"] == "High", "MonthlyCharges"],
-                bins=20, alpha=0.7, color="#DC2626", label="High Risk",
+                bins=20, alpha=0.7, color="#F43F5E", label="High Risk",
             )
             ax.hist(
                 df_plot.loc[df_plot["risk_level"] == "Low", "MonthlyCharges"],
-                bins=20, alpha=0.6, color="#0D9488", label="Low Risk",
+                bins=20, alpha=0.6, color="#06B6D4", label="Low Risk",
             )
             ax.set_xlabel("Monthly Charges ($)")
             ax.set_ylabel("Customers")
@@ -1134,7 +1317,7 @@ elif page == "Model Comparison":
                 chart_df["label"] = chart_df["model"].astype(str)
             chart_df.set_index("label")[metric_cols].plot.bar(
                 ax=ax,
-                color=["#0F766E", "#64748B", "#F59E0B", "#0F2A44"][: len(metric_cols)],
+                color=["#4F46E5", "#06B6D4", "#F59E0B", "#10B981"][: len(metric_cols)],
                 width=0.75,
             )
             ax.set_xlabel("")
