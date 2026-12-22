@@ -56,7 +56,7 @@ The dashboard opens automatically at `http://localhost:8501`. Upload `Data Proce
 
 ## Team
 
-- **Muhammed Sameh** — Data Cleaning & EDA
-- **Mohamed Sameh** — Feature Engineering & Baseline Models
-- **Adam Mohamed** — Dashboard, Business Layer & Presentation
-- **Haneen Sakr** — Advanced Models & Explainability
+- **Muhammed Sameh** 
+- **Mohamed Sameh** 
+- **Adam Mohamed** 
+- **Haneen Sakr** 
