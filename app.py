@@ -438,6 +438,19 @@ CUSTOM_CSS = """
         color: #1E1B4B;
     }
 
+    /* Sidebar success/warning alert box contrast */
+    section[data-testid="stSidebar"] [data-testid="stAlert"] {
+        background-color: rgba(16, 185, 129, 0.18) !important;
+        border: 1px solid rgba(52, 211, 153, 0.45) !important;
+        border-radius: 10px !important;
+    }
+    section[data-testid="stSidebar"] [data-testid="stAlert"] p,
+    section[data-testid="stSidebar"] [data-testid="stAlert"] span,
+    section[data-testid="stSidebar"] [data-testid="stAlert"] * {
+        color: #ECFDF5 !important;
+        font-weight: 600 !important;
+    }
+
     /* Alerts & inline code badges */
     .stMain [data-testid="stAlert"] {
         background-color: #EEF2FF !important;
