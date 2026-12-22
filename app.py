@@ -239,21 +239,25 @@ CUSTOM_CSS = """
         border-radius: 999px;
         margin-bottom: 10px;
     }
+    .stApp .hero-banner h1.hero-title,
+    .stApp [data-testid="stMarkdownContainer"] .hero-banner h1.hero-title,
     .hero-title {
         position: relative;
         z-index: 1;
-        font-size: 1.85rem;
+        font-size: 1.9rem;
         font-weight: 800;
         color: #FFFFFF !important;
         line-height: 1.2;
         letter-spacing: -0.025em;
         margin: 0 0 6px 0;
     }
+    .stApp .hero-banner p.hero-subtitle,
+    .stApp [data-testid="stMarkdownContainer"] .hero-banner p.hero-subtitle,
     .hero-subtitle {
         position: relative;
         z-index: 1;
-        font-size: 0.94rem;
-        color: #C7D2FE !important;
+        font-size: 0.95rem;
+        color: #E0E7FF !important;
         margin: 0;
         max-width: 720px;
     }
