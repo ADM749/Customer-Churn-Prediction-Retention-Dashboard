@@ -33,7 +33,7 @@ Telecom companies lose significant recurring revenue when subscribers cancel the
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | **XGBoost (Winner)** | `scale_pos_weight` | **80.2%** | 51.4% | 62.6% | **84.4%** | 74.6% |
 | LightGBM | `class_weight` | 79.9% | 51.8% | 62.9% | 84.1% | 74.9% |
-| Random Forest | `class_weight` | 79.1% | 50.3% | 61.5% | 84.0% | 73.7% |
+| Random Forest | `class_weight` | 79.9% | 51.2% | 62.4% | 84.4% | 74.4% |
 | Logistic Regression | `SMOTE` | 77.0% | 50.3% | 60.9% | 83.8% | 73.7% |
 | Decision Tree | `class_weight` | 75.9% | 52.4% | 62.0% | 83.2% | 75.3% |
 
