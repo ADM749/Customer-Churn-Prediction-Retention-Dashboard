@@ -9,10 +9,9 @@
 
 ## Live Demo
 
-<!-- After deploying on Streamlit Community Cloud, replace this comment with:
-     [Open the live dashboard](https://YOUR-APP-NAME.streamlit.app)
-     and add a screenshot saved as docs/dashboard.png:
-     ![ChurnGuard dashboard](docs/dashboard.png) -->
+**[Open the live dashboard](https://customer-churn-prediction-retention-dashboard.streamlit.app)**
+
+![ChurnGuard dashboard](docs/dashboard.png)
 
 ## Overview
 
