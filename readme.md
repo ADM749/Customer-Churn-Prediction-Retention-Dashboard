@@ -60,9 +60,9 @@ streamlit run app.py
 
 The dashboard opens automatically at `http://localhost:8501`. Upload `Data Processed/clean_data.csv` or `sample_new_customers.csv` in the sidebar to score customers, inspect SHAP explanations, and download prioritized retention action queues.
 
-## Team
+## Team & Contributions
 
-- **Muhammed Sameh** 
-- **Mohamed Sameh** 
-- **Adam Mohamed** 
-- **Haneen Sakr** 
+- **Haneen Sakr (Person 1):** Data Cleaning & Exploratory Data Analysis 
+- **Mohamed Sameh (Person 2):** Feature Engineering & Baseline Models 
+- **Muhammed Sameh (Person 3):** Advanced Models, Hyperparameter Tuning & SHAP Explainability 
+- **Adam Mohamed (Person 4):** Interactive Streamlit Dashboard, Retention Playbook, and Deployment 
