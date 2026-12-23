@@ -7,6 +7,13 @@
 
 
 
+## Live Demo
+
+<!-- After deploying on Streamlit Community Cloud, replace this comment with:
+     [Open the live dashboard](https://YOUR-APP-NAME.streamlit.app)
+     and add a screenshot saved as docs/dashboard.png:
+     ![ChurnGuard dashboard](docs/dashboard.png) -->
+
 ## Overview
 
 Telecom companies lose significant recurring revenue when subscribers cancel their service (churn), and retaining an existing customer costs far less than acquiring a new one. **ChurnGuard Analytics** combines machine learning, explainable AI (SHAP), and a business-ready Streamlit dashboard to catch at-risk customers early and recommend concrete retention actions.
@@ -38,7 +45,7 @@ Telecom companies lose significant recurring revenue when subscribers cancel the
 - `app.py` — 5-page Streamlit dashboard (Risk Prediction, SHAP & Customer Lookup, Business Insights, Retention Actions, Model Comparison)
 - `ChurnGuard_Presentation.pptx` — Final 15-slide presentation
 - `Models/` — Notebooks (`Preprocessong_&EDA_.ipynb`, `02_feature_engineering_baselines.ipynb`, `03_advanced_models_shap.ipynb`) and `best_model.pkl`
-- `Data Processed/` — Cleaned dataset (`clean_data(1).csv`)
+- `Data Processed/` — Cleaned dataset (`clean_data.csv`)
 - `Dataset/` — Raw Telco Customer Churn CSV (Kaggle)
 - `reports/` — `model_comparison.csv`, diagnostics, and SHAP explainability plots
 - `sample_new_customers.csv` — 20 unseen-style customer rows (without `Churn`) for testing live CSV uploads
@@ -52,7 +59,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The dashboard opens automatically at `http://localhost:8501`. Upload `Data Processed/clean_data(1).csv` or `sample_new_customers.csv` in the sidebar to score customers, inspect SHAP explanations, and download prioritized retention action queues.
+The dashboard opens automatically at `http://localhost:8501`. Upload `Data Processed/clean_data.csv` or `sample_new_customers.csv` in the sidebar to score customers, inspect SHAP explanations, and download prioritized retention action queues.
 
 ## Team
 
