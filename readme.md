@@ -62,7 +62,7 @@ The dashboard opens automatically at `http://localhost:8501`. Upload `Data Proce
 
 ## Team & Contributions
 
-- **Haneen Sakr (Person 1):** Data Cleaning & Exploratory Data Analysis 
-- **Mohamed Sameh (Person 2):** Feature Engineering & Baseline Models 
-- **Muhammed Sameh (Person 3):** Advanced Models, Hyperparameter Tuning & SHAP Explainability 
-- **Adam Mohamed (Person 4):** Interactive Streamlit Dashboard, Retention Playbook, and Deployment 
+- **Haneen Sakr:** Data Cleaning & Exploratory Data Analysis 
+- **Mohamed Sameh:** Feature Engineering & Baseline Models 
+- **Muhammed Sameh:** Advanced Models, Hyperparameter Tuning & SHAP Explainability 
+- **Adam Mohamed:** Interactive Streamlit Dashboard, Retention Playbook, and Deployment 
